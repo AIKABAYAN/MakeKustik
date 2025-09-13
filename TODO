@@ -1,0 +1,76 @@
+Tentu, saya bisa membuatkan Dokumen Persyaratan Produk (Product Requirements Document - PRD) berdasarkan riset yang telah dilakukan. Dokumen ini akan menguraikan visi, fitur, dan persyaratan untuk aplikasi "MakeKustik" Anda, yang dapat digunakan sebagai panduan bagi tim pengembangan.
+
+---
+
+### **Dokumen Persyaratan Produk (PRD): MakeKustik**
+
+**Versi:** 1.0
+**Tanggal:** 13 September 2025
+**Penulis:** (Nama Anda/Nama Proyek)
+
+---
+
+#### **1. Pendahuluan & Visi Produk**
+
+**1.1. Ringkasan**
+MakeKustik adalah sebuah aplikasi web bertenaga AI yang dirancang untuk mengubah lagu apa pun menjadi versi akustik berkualitas tinggi. Aplikasi ini akan secara cerdas memisahkan vokal dari trek instrumental, kemudian mengubah instrumentasi asli menjadi aransemen gitar akustik yang natural dan ekspresif, sambil mempertahankan tempo, vokal, dan karakter musik dari lagu aslinya.
+
+**1.2. Masalah yang Diselesaikan**
+Musisi, produser, dan kreator konten sering kali membutuhkan versi akustik dari sebuah lagu untuk berbagai keperluan, seperti cover, remix, atau musik latar. Proses pembuatan ulang sebuah lagu secara manual menjadi versi akustik memakan waktu, membutuhkan keahlian musik dan teknis yang tinggi, serta peralatan rekaman yang mahal. MakeKustik bertujuan untuk mendemokratisasi proses ini, memungkinkan siapa saja untuk menghasilkan versi akustik yang terdengar profesional dalam hitungan menit.
+
+**1.3. Visi Produk**
+Menjadi alat bantu utama bagi para kreatif musik yang ingin menjelajahi dan menciptakan kembali lagu dalam gaya akustik dengan cepat, mudah, dan dengan hasil berkualitas tinggi, tanpa menghilangkan esensi dari karya aslinya.
+
+---
+
+#### **2. Target Pengguna**
+
+*   **Musisi & Penyanyi:** Untuk membuat trek pengiring akustik dengan cepat untuk latihan, pertunjukan, atau membuat lagu cover.
+*   **Produser Musik:** Sebagai alat untuk membuat prototipe ide remix atau mendapatkan *stem* instrumental akustik dengan cepat untuk proyek mereka.
+*   **Kreator Konten (YouTuber, Podcaster):** Untuk menghasilkan musik latar akustik yang unik dan bebas royalti (dari lagu yang mereka miliki haknya) untuk video atau podcast mereka.
+*   **Penggemar Musik & Karaoke:** Untuk menikmati versi baru dari lagu favorit mereka atau membuat versi karaoke akustik.
+
+---
+
+#### **3. Fitur & Persyaratan**
+
+**3.1. Fitur Inti: Konversi Lagu ke Akustik**
+
+**Deskripsi:** Fungsionalitas utama aplikasi yang memungkinkan pengguna mengunggah file audio dan menerima versi akustik dari lagu tersebut.
+
+**Persyaratan Fungsional:**
+*   **Unggah File Audio:**
+    *   Pengguna harus dapat mengunggah file audio dari perangkat mereka.
+    *   Format yang didukung: MP3, WAV, FLAC, M4A.
+    *   Harus ada batasan ukuran file maksimum (misalnya, 100MB) dan durasi (misalnya, 10 menit) untuk mengelola beban server.
+*   **Proses Konversi AI:**
+    *   **Pemisahan Sumber:** Sistem harus secara otomatis memisahkan trek vokal dari trek instrumental dengan fidelitas tinggi. Vokal asli harus dipertahankan tanpa perubahan.
+    *   **Transfer Timbre:** Sistem harus mengubah trek instrumental yang telah dipisahkan menjadi trek gitar akustik. Proses ini harus mempertahankan melodi, harmoni, ritme, dan dinamika ("karakter") dari instrumentasi asli.
+    *   **Penggabungan Ulang:** Sistem harus secara otomatis menggabungkan kembali vokal asli yang telah dipisahkan dengan trek gitar akustik yang baru dibuat.
+*   **Pratinjau & Unduh:**
+    *   Setelah proses selesai, pengguna harus dapat memutar pratinjau dari lagu akustik yang dihasilkan.
+    *   Pengguna harus dapat mengunduh hasil akhir dalam format audio berkualitas tinggi (misalnya, WAV atau MP3 320kbps).
+
+**3.2. Antarmuka Pengguna & Pengalaman Pengguna (UI/UX)**
+
+**Deskripsi:** Desain aplikasi harus sederhana, intuitif, dan fokus pada alur kerja utama.
+
+**Persyaratan:**
+*   **Alur Kerja Sederhana:** Proses tiga langkah yang jelas: (1) Unggah, (2) Proses, (3) Pratinjau & Unduh.
+*   **Umpan Balik Proses:** Pengguna harus melihat indikator kemajuan yang jelas (misalnya, bilah kemajuan atau animasi) selama proses konversi untuk menunjukkan bahwa sistem sedang bekerja.
+*   **Pemutar Audio:** Antarmuka harus menyertakan pemutar audio terintegrasi untuk membandingkan lagu asli dan hasil konversi.
+*   **Desain Minimalis:** Antarmuka yang bersih dan tidak berantakan, dengan instruksi yang jelas di setiap langkah.
+
+**3.3. Persyaratan Teknis (Tingkat Tinggi)**
+
+*   **Arsitektur Klien-Server:** Mengingat kebutuhan komputasi yang tinggi dari model AI, semua pemrosesan audio harus dilakukan di server backend yang dilengkapi dengan GPU.
+*   **Tumpukan Teknologi AI yang Direkomendasikan:**
+    *   **Pemisahan Sumber:** Menggunakan model **Demucs** untuk kualitas pemisahan vokal/instrumental yang superior.
+    *   **Transfer Timbre:** Menggunakan **DDSP (Differentiable Digital Signal Processing)** untuk mengubah timbre instrumental menjadi gitar akustik, karena kemampuannya mempertahankan nuansa performa asli.
+*   **Keamanan & Privasi:** File yang diunggah pengguna harus ditangani dengan aman dan dihapus secara otomatis dari server setelah jangka waktu tertentu (misalnya, 24 jam) untuk melindungi privasi pengguna.
+
+**3.4. Persyaratan Non-Fungsional**
+
+*   **Kualitas Audio:** Output harus memiliki artefak audio minimal. Suara gitar akustik harus terdengar natural dan ekspresif.
+*   **Kinerja:** Waktu pemrosesan untuk lagu berdurasi 3-4 menit harus berada dalam batas yang wajar (target: di bawah 5 menit).
+*   **Skalabilitas:** Arsitektur backend harus dirancang untuk dapat menangani beberapa permintaan konversi secara bersamaan.
